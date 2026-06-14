@@ -1,0 +1,8 @@
+.animated-text {
+    animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translateY(-10px); }
+    to { transform: translateY(10px); }
+}

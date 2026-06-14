@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - IQRA Portal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- GALLERY SECTION -->
+<section class="gallery">
+
+    <h1>School Gallery</h1>
+
+    <div class="gallery-container">
+
+        <img src="assets/chairmain.jpg.png" onclick="openImage(this)">
+        <img src="assets/gallery7.jpg" onclick="openImage(this)">
+        <img src="assets/gallery3.jpg" onclick="openImage(this)">
+        <img src="assets/gallery1.jpg" onclick="openImage(this)">
+        <img src="assets/gallery5.jpg" onclick="openImage(this)">
+        <img src="assets/gallery4.jpg" onclick="openImage(this)">
+
+    </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeImage()">
+    <img id="lightbox-img">
+</div>
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>

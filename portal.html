@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Student Portal</title>
+    <link  href="">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="portal">
+
+    <!-- NAVBAR -->
+    <div id="navbar"></div>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <!-- TOP HEADER -->
+        <div class="dashboard-header">
+            <!-- PROGRESS WIZARD -->
+<div class="progress-wizard">
+
+    <div class="step active">Profile</div>
+    <div class="step">Attendance</div>
+    <div class="step">Performance</div>
+    <div class="step">Completed</div>
+
+</div>
+            <<div class="welcome-section">
+
+    <h1 id="studentname">Welcome 👋</h1>
+
+    <p id="studentcnic">CNIC: -----------</p>
+
+    <p>Smart Learning Management System</p>
+
+</div>
+            <div class="profile-edit compact">
+
+    <h4>Profile Image</h4>
+
+    <input type="file" id="imageInput" accept="image/*">
+
+    <button onclick="updateImage()">Update</button>
+
+</div>
+            <div class="student-profile">
+
+                <img id="studentImage" src="https://i.pravatar.cc/150?img=12" alt="Student">
+
+                <div class="student-info">
+                    <h3 id="studentname"></h3>
+                    <p id="studentclass"></p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- STATISTICS CARDS -->
+        <div class="dashboard-grid">
+
+            <div class="card">
+
+    <h3>Attendance</h3>
+
+    <p id="attendanceValue">0/30</p>
+
+    <button onclick="markAttendance()">Mark Present</button>
+
+    <div class="progress">
+        <div class="bar" id="attendanceBar" style="width:0%"></div>
+    </div>
+
+</div>
+
+            <div class="card">
+                <h3>Average Marks</h3>
+
+                <p id="marks">85%</p>
+
+                <div class="progress">
+                    <div class="bar" style="width:85%"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Assignments</h3>
+
+                <p id="assignments">12/15</p>
+
+                <div class="progress">
+                    <div class="bar" style="width:80%"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Class Rank</h3>
+
+                <p id="rank">Top 5</p>
+            </div>
+
+        </div>
+
+        <!-- ANALYTICS -->
+        <div class="analytics-section">
+
+            <h2>Performance Analytics 📊</h2>
+
+            <div class="analytics-box">
+
+                <div class="subject">
+                    <span>Mathematics</span>
+                    <span>90%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="bar" style="width:90%"></div>
+                </div>
+
+                <div class="subject">
+                    <span>Science</span>
+                    <span>85%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="bar" style="width:85%"></div>
+                </div>
+
+                <div class="subject">
+                    <span>English</span>
+                    <span>65%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="bar" style="width:65%"></div>
+                </div>
+
+            </div>
+            <!-- FIELD COMPLETION STATUS -->
+<div class="field-status">
+
+    <h2>Profile Completion</h2>
+
+    <div class="progress">
+        <div class="bar" id="profileBar" style="width:70%"></div>
+    </div>
+
+    <p id="profileText">70% Completed</p>
+
+</div>
+
+        <!-- RECENT ACTIVITIES -->
+        <div class="recent-activity">
+
+            <h2>Recent Activity 🔔</h2>
+
+            <ul>
+                <li>✅ Physics Assignment Submitted</li>
+                <li>📝 Biology Quiz Completed</li>
+                <li>📊 Attendance Updated</li>
+                <li>📚 New Notes Uploaded</li>
+            </ul>
+
+        </div>
+
+        <!-- LOGOUT -->
+        <div class="logout-section">
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- SCRIPTS -->
+    
+    <script src="js/portal.js"></script>
+
+
+</body>
+
+</html>

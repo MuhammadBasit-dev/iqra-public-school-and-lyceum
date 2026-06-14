@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admissions Form</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+
+<body class="admissions">
+    
+
+<div id="navbar"></div>
+
+<section class="page" id="admissionpage">
+
+    <!-- HEADER -->
+    <div class="admission-header modern">
+
+        <div class="header-top">
+            <h2>🎓 Admission Portal</h2>
+            <span class="status-badge">Applications Open</span>
+        </div>
+
+        <p class="subtitle">
+            Complete your application for
+            <strong>School</strong> or
+            <strong>Academy</strong>.
+        </p>
+
+        <div class="info-grid">
+
+            <div class="info-card school">
+                <div class="icon">📘</div>
+                <h3>School Program</h3>
+                <p>Nursery to Class 8</p>
+                <span class="tag">Academic Education</span>
+            </div>
+
+            <div class="info-card academy">
+                <div class="icon">📚</div>
+                <h3>Academy Program</h3>
+                <p>Skill Courses</p>
+                <span class="tag">Professional Training</span>
+            </div>
+
+            <div class="info-card notice">
+                <div class="icon">⏰</div>
+                <h3>Notice</h3>
+                <p>Limited seats available</p>
+                <span class="tag danger">Apply Early</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= FORMS ================= -->
+    <section class="forms-wrapper">
+
+        <!-- ================= SCHOOL FORM ================= -->
+        <div class="form-container">
+
+            <h2>🎓 School Admission Form</h2>
+
+            <form class="form" onsubmit="saveAdmission(event, 'School')">
+
+                <input type="text" placeholder="Student Full Name" required>
+
+                <input type="text" placeholder="Father Name" required>
+
+                <div class="row">
+                    <input type="date" required>
+                    <input type="number" placeholder="Age" required>
+                </div>
+
+                <!-- CNIC -->
+                <input
+                    type="text"
+                    placeholder="CNIC / B-Form Number"
+                    maxlength="13"
+                    pattern="[0-9]{13}"
+                    title="Enter 13 digit CNIC/B-Form Number"
+                    required
+                >
+
+                <div class="row">
+                    <input type="tel" placeholder="Student Phone">
+                    <input type="tel" placeholder="Parent Phone" required>
+                </div>
+
+                <input type="email" placeholder="Email Address">
+
+                <select required>
+                    <option hidden>Select Class</option>
+                    <option>Nursery</option>
+                    <option>KG</option>
+                    <option>Class 1</option>
+                    <option>Class 2</option>
+                    <option>Class 3</option>
+                    <option>Class 4</option>
+                    <option>Class 5</option>
+                    <option>Class 6</option>
+                    <option>Class 7</option>
+                    <option>Class 8</option>
+                </select>
+
+                <button type="submit">
+                    Submit School Application
+                </button>
+
+            </form>
+        </div>
+
+        <!-- ================= ACADEMY FORM ================= -->
+        <div class="form-container">
+
+            <h2>📚 Academy Admission Form</h2>
+
+            <form class="form" onsubmit="saveAdmission(event, 'Academy')">
+
+                <input type="text" placeholder="Student Full Name" required>
+
+                <input type="text" placeholder="Father Name" required>
+
+                <div class="row">
+                    <input type="date" required>
+                    <input type="number" placeholder="Age" required>
+                </div>
+
+                <!-- CNIC -->
+                <input
+                    type="text"
+                    placeholder="CNIC / B-Form Number"
+                    maxlength="13"
+                    pattern="[0-9]{13}"
+                    title="Enter 13 digit CNIC/B-Form Number"
+                    required
+                >
+
+                <div class="row">
+                    <input type="tel" placeholder="Student Phone">
+                    <input type="tel" placeholder="Parent Phone" required>
+                </div>
+
+                <input type="email" placeholder="Email Address">
+
+                <select required>
+                    <option hidden>Select Course</option>
+                    <option>Grammar Fundamentals</option>
+                    <option>Listening Skills</option>
+                    <option>Writing</option>
+                    <option>IELTS</option>
+                    <option>Speaking</option>
+                    <option>Communication</option>
+                </select>
+
+                <button type="submit">
+                    Submit Academy Application
+                </button>
+
+            </form>
+        </div>
+
+    </section>
+</section>
+<!-- CLOSED MESSAGE -->
+<div id="closedMessage" style="display:none;">
+
+    <h1>🚫 Admissions Are Closed</h1>
+
+    <p>
+        Admissions will open when admin allows access.
+    </p>
+
+</div>
+
+<div id="footer"></div>
+
+<script>
+
+// ================= STORAGE =================
+function getAdmissions() {
+    return JSON.parse(localStorage.getItem("admissions")) || [];
+}
+
+function saveAdmissions(data) {
+    localStorage.setItem("admissions", JSON.stringify(data));
+}
+
+// ================= MAIN FUNCTION =================
+function saveAdmission(event, type) {
+
+    event.preventDefault();
+
+    let form = event.target;
+
+    let button = form.querySelector("button");
+
+    let inputs = form.querySelectorAll("input");
+
+    let selects = form.querySelectorAll("select");
+
+    let name = inputs[0].value.trim();
+
+    let father = inputs[1].value.trim();
+
+    let dob = inputs[2].value;
+
+    let age = inputs[3].value;
+
+    // CLEAN CNIC
+    let cnic = inputs[4].value
+        .trim()
+        .replace(/-/g, "")
+        .replace(/\s/g, "");
+
+    let studentPhone = inputs[5].value.trim();
+
+    let parentPhone = inputs[6].value.trim();
+
+    let email = inputs[7].value.trim();
+
+    let courseOrClass = selects[0].value;
+
+    let admissions = getAdmissions();
+
+    // ================= DUPLICATE CHECK =================
+    let exists = admissions.some(item =>
+        item.cnic.replace(/-/g, "").replace(/\s/g, "") === cnic
+    );
+
+    if (exists) {
+
+        alert("⚠️ You have already submitted your admission form!");
+
+        return;
+    }
+
+    // ================= LOADING UI =================
+    let progress = 0;
+
+    button.disabled = true;
+
+    button.innerHTML = "Processing... 0%";
+
+    button.classList.add("submit-loading");
+
+    let interval = setInterval(() => {
+
+        progress += 10;
+
+        button.innerHTML = `Processing... ${progress}%`;
+
+        if (progress >= 100) {
+
+            clearInterval(interval);
+
+            // ================= SAVE DATA =================
+            let data = {
+
+                type: type,
+
+                name: name,
+
+                father: father,
+
+                dob: dob,
+
+                age: age,
+
+                cnic: cnic,
+
+                studentPhone: studentPhone,
+
+                parentPhone: parentPhone,
+
+                email: email,
+
+                class: type === "School"
+                    ? courseOrClass
+                    : "",
+
+                course: type === "Academy"
+                    ? courseOrClass
+                    : ""
+            };
+
+            admissions.push(data);
+
+            saveAdmissions(admissions);
+
+            button.innerHTML = "✅ Submitted Successfully";
+
+            setTimeout(() => {
+
+                form.reset();
+
+                button.disabled = false;
+
+                button.innerHTML =
+                    type === "School"
+                    ? "Submit School Application"
+                    : "Submit Academy Application";
+
+                button.classList.remove("submit-loading");
+
+            }, 1000);
+        }
+
+    }, 150);
+}
+
+</script>
+<script>
+
+// CHECK ADMISSION STATUS
+let admissionStatus =
+    localStorage.getItem("admissionStatus");
+
+// IF CLOSED
+if (admissionStatus !== "open") {
+
+    document.getElementById("admissionPage")
+        .style.display = "none";
+
+    document.getElementById("closedMessage")
+        .style.display = "block";
+}
+
+</script>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

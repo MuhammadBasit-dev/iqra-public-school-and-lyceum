@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Iqra Portal</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login">
+
+<!-- BACKGROUND -->
+<div class="login-bg"></div>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+
+<!-- REGISTER SECTION -->
+<section class="login-section">
+
+    <div class="login-card">
+
+        <h1>Create Account</h1>
+        <p>Join Iqra Public School Portal</p>
+
+        <!-- REGISTER FORM -->
+        <form onsubmit="return registerUser()" class="login-form">
+
+            <input type="text" id="newUsername" placeholder="Username" required>
+
+            <input type="email" id="email" placeholder="Email Address" required>
+
+            <input type="password" id="newPassword" placeholder="Password" required>
+
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <!-- SOCIAL LOGIN -->
+        <div class="social-login">
+
+            <button class="google" onclick="googleLogin(event)">
+                Continue with Google
+            </button>
+
+            <button class="facebook" onclick="facebookLogin(event)">
+                Continue with Facebook
+            </button>
+
+        </div>
+
+        <!-- LOGIN LINK -->
+        <div class="auth-link">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </div>
+
+    </div>
+
+</section>
+
+<script src="js/main.js"></script>
+
+<script>
+/* ================= REGISTER ================= */
+function registerUser() {
+
+    let username = document.getElementById("newUsername").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("newPassword").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!username || !email || !password || !confirmPassword) {
+        alert("Please fill all fields!");
+        return false;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    if (users.find(u => u.username === username)) {
+        alert("Username already exists!");
+        return false;
+    }
+
+    if (users.find(u => u.email === email)) {
+        alert("Email already registered!");
+        return false;
+    }
+
+    let newUser = {
+        id: Date.now(),
+        username,
+        email,
+        password,
+        createdAt: new Date().toISOString()
+    };
+
+    users.push(newUser);
+    localStorage.setItem("users", JSON.stringify(users));
+
+    localStorage.setItem("loggedInUser", JSON.stringify(newUser));
+
+    alert("Account created successfully!");
+
+    window.location.href = "portal.html";
+
+    return false;
+}
+
+/* ================= GOOGLE LOGIN (FIXED) ================= */
+function googleLogin(event) {
+    event.preventDefault();
+
+    let user = {
+        id: "google_" + Date.now(),
+        username: "Google User",
+        email: "googleuser@gmail.com",
+        provider: "google"
+    };
+
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+    alert("Google login successful (demo mode)");
+    window.location.href = "portal.html";
+}
+
+/* ================= FACEBOOK LOGIN (FIXED) ================= */
+function facebookLogin(event) {
+    event.preventDefault();
+
+    let user = {
+        id: "fb_" + Date.now(),
+        username: "Facebook User",
+        email: "facebookuser@gmail.com",
+        provider: "facebook"
+    };
+
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+    alert("Facebook login successful (demo mode)");
+    window.location.href = "portal.html";
+}
+</script>
+
+</body>
+</html>
